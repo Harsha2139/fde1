@@ -1,0 +1,1 @@
+{% macro card(title, id, icon='fa-chart-simple', cls='', sub='') %}<div class="card"><h3><i class="fa-solid {{ icon }}"></i>{{ title }}</h3><p class="sub">{{ sub }}</p><div class="cv {{ cls }}"><canvas id="{{ id }}"></canvas></div></div>{% endmacro %}

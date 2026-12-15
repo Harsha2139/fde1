@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ titles[endpoint][0] }} | Netflix Analysis</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/fa/css/all.min.css') }}"><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"></head>
+<body data-page="{{ endpoint }}">
+<aside class="sidebar" id="sidebar"><div class="logo"><i class="fa-solid fa-play"></i><div>NETFLIX<small>ANALYTICS</small></div></div>
+<nav class="nav">{% for ep, path, label, icon in nav %}<a href="{{ path }}" class="{{ 'active' if ep == endpoint }}"><i class="fa-solid {{ icon }}"></i>{{ label }}</a>{% endfor %}</nav>
+<div class="sb-foot"><i class="fa-solid fa-file-csv"></i> {{ ds_name }}<br>{{ '{:,}'.format(ds_rows) }} rows analysed</div></aside>
+<main class="main"><div class="top"><button class="burger" id="burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button><h1>{{ titles[endpoint][0] }}<span>{{ titles[endpoint][1] }}</span></h1><span class="pill"><i class="fa-solid fa-database"></i> <b>{{ '{:,}'.format(ds_rows) }}</b> titles</span></div>
+<div id="err" class="msg" style="display:none;border-left-color:#ff6b73"></div>
+<section class="page show">{% block content %}{% endblock %}</section></main>
+<script src="{{ url_for('static', filename='vendor/chart.umd.js') }}"></script><script src="{{ url_for('static', filename='vendor/chartjs-chart-geo.umd.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script><script src="{{ url_for('static', filename='js/dashboard.js') }}"></script></body></html>

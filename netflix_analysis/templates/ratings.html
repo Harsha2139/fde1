@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% from "macros.html" import card %}{% block content %}<div class="grid g2">{{ card("Rating Distribution","r_dist","fa-chart-column") }}{{ card("Ratings: Movies vs TV Shows","r_cmp","fa-scale-balanced") }}</div><div class="grid g2">{{ card("Movie Ratings","r_movie","fa-film") }}{{ card("TV Show Ratings","r_tv","fa-tv") }}</div>{% endblock %}
